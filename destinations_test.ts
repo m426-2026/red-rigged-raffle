@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { destinations } from "./Destinations.ts";
+import { destinations } from "./destinations.ts";
 
 Deno.test("Dubai folgt auf Istanbul", () => {
   // Arrange
