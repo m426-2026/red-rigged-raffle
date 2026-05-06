@@ -67,9 +67,9 @@ export class Verlosung {
       entries,
       prices,
     ).raffle();
-    for (const [participant, price] of winners.entries()) {
-      console.log(`${participant} gewinnt ${price}`);
-    }
+    winners.forEach((price, participant) => 
+      console.log(`${participant} gewinnt ${price}`)
+    );
   }
 }
 

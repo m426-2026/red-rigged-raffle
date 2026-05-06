@@ -6,42 +6,41 @@ export class RaffleLogic {
     private prices: Price[],
   ) {}
 
-  //Main Logic
+  // Main logic
   public raffle(): Map<string, string> {
-    const assignedPrices = new Map<string, string>();
-    const entries = new Array<string>();
-
-    const winners = this.selectWinners(entries);
-    const raffleResults = this.assignPrices(assignedPrices, winners)
-
-   return raffleResults
+    const shuffledEntries = this.shuffleEntries();
+    const raffleResults = this.assignPrices(shuffledEntries);
+   return raffleResults;
   }
 
-  //Selects participants, and removes them from Pool.
-  private selectWinners(participants: string[] ){
-     while (this.entries.length > 0) {
+  // Returns a shuffled list of entries
+  private shuffleEntries(){
+    const shuffledList = new Array<string>();
+    while (this.entries.length > 0) {
       const randomNumber = Math.random();
-      const selectedNumber = Math.floor(
+      const participantNumber = Math.floor(
         randomNumber * this.entries.length,
       );
-      const selectedParticipant = this.entries[selectedNumber];
-      participants.push(selectedParticipant);
-      this.entries.pop();
+      const selectedParticipant = this.entries[participantNumber];
+      shuffledList.push(selectedParticipant);
+      this.entries.splice(participantNumber, 1);
     }
-    //Returns empty participant array!
-    return participants
+    return shuffledList;
   }
 
-  //Assigns entries to prices
-  private assignPrices(assignedPrices: Map<string, string>, winners: string[]){
-     while (this.prices.length > 0 && winners.length > 0) {
+  // Assigns a single price to entries.
+  private assignPrices(shuffledEntries: string[]){
+    const assignedPrices = new Map<string, string>();
+    while (this.prices.length > 0 && shuffledEntries.length > 0) {
       const nextPrice = this.prices[0];
-      const nextWinner = winners.shift() || "";
-      assignedPrices.set(nextWinner, nextPrice.getPrice);
-      if (nextPrice.getWinnerNumber > 0) {
-        this.prices.shift();
-      } else {
-        this.prices[0].setWinnerNumber--;
+      const nextWinner = shuffledEntries.shift() || "";
+      if (!assignedPrices.has(nextWinner)){
+        assignedPrices.set(nextWinner, nextPrice.getPrice);
+        if (nextPrice.getAmount <= 1) {
+          this.prices.shift();
+        } else {
+          this.prices[0].setAmount = (nextPrice.getAmount - 1);
+        }
       }
     }
     return assignedPrices;

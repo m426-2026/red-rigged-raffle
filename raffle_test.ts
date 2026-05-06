@@ -1,5 +1,6 @@
 import { assertEquals } from "@std/assert";
 import { RaffleLogic } from "./RaffleLogic.ts";
+import { Price } from "./Price.ts";
 
 Deno.test("If Entries > Prices, all should be raffled.", () => {
   // Arrange
@@ -11,24 +12,23 @@ Deno.test("If Entries > Prices, all should be raffled.", () => {
             "Guy4",
             "Guy5",
         ];
-    const prices: string[] = 
+    const prices: Price[] = 
         [
-            "Price1",
-            "Price2",
-            "Price3",
-            "Price4",
+            new Price("Price1", 1),
+            new Price("Price2", 1),
+            new Price("Price3", 2),
         ];
 
-  const logic = new RaffleLogic;
+  const logic = new RaffleLogic(entries, prices);
 
   // Act
-  const winCount = logic.raffle(entries, prices).length();
+  const winCount = logic.raffle().size;
 
   // Assert
   assertEquals(winCount, 4);
 });
 
-Deno.test("If Entries < Prices, Prices shoudl eq. entries", () => {
+Deno.test("If Entries < Prices, Prices should eq. entries", () => {
   // Arrange
     const entries: string[] = 
         [
@@ -38,20 +38,19 @@ Deno.test("If Entries < Prices, Prices shoudl eq. entries", () => {
             "Guy4",
             "Guy5",
         ];
-    const prices: string[] = 
+    const prices: Price[] = 
         [
-            "Price1",
-            "Price2",
-            "Price3",
-            "Price4",
-            "Price5",
-            "Price6",
+            new Price("Price1", 1),
+            new Price("Price2", 2),
+            new Price("Price3", 1),
+            new Price("Price4", 1),
+            new Price("Price5", 1)
         ];
 
-  const logic = new RaffleLogic;
+  const logic = new RaffleLogic(entries, prices);
 
   // Act
-  const winCount = logic.raffle(entries, prices).length();
+  const winCount = logic.raffle().size;
 
   // Assert
   assertEquals(winCount, 5);
