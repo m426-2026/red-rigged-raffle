@@ -2,18 +2,18 @@ export class Price {
 
   constructor(
     private priceName: string,
-    private winnerNumber: number,
+    private amount: number,
   ) {}
 
   public get getPrice(): string {
     return this.priceName;
   }
 
-  public get getWinnerNumber(): number {
-    return this.winnerNumber;
+  public get getAmount(): number {
+    return this.amount;
   }
 
-  public set setWinnerNumber(neuerHase: number) {
-    this.winnerNumber = neuerHase;
+  public set setAmount(newAmount: number) {
+    this.amount = newAmount;
   }
 }
