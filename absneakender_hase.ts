@@ -8,8 +8,8 @@ import { GewinnbarerHase } from "./gewinnbarer_hase.ts";
 
 export class AbsneakenderHase {
   constructor(
-    private brokieMokies: string[],
-    private gewinnbareHasen: GewinnbarerHase[],
+    private teilnehmer: string[],
+    private preise: GewinnbarerHase[],
   ) {}
 
   //  _____________________________
@@ -31,28 +31,78 @@ export class AbsneakenderHase {
   //              ///.----..>        \             _ -~             `.  ^-`  ^-_
   //                ///-._ _ _ _ _ _ _}^ - - - - ~                     ~-- ,.-~
   //
-  public absneaken(): Map<string, string> {
-    const richieMichies = new Map<string, string>();
-    const mokieBrokies = new Array<string>();
-    while (this.brokieMokies.length > 0) {
-      const zufälligerHase = Math.random();
-      const rangierterHase = Math.floor(
-        zufälligerHase * this.brokieMokies.length,
+//  _____
+// < nö >
+//  -----
+//           \
+//             \             .:---------:.
+//               \        .:               :.
+//                     .· __..~~       ~~..__ ·.
+//                ___________________________________
+//                 |  :   ---     | |     ---   :  |
+//            __   | :   / @ \    | |    / @ \   : |
+//           /  \   \:   \___/   /   \   \___/   :/
+//   _  _  _ |  |    \          /     \          /
+//  / \/ \/ \|  |    : --------         -------- :
+//  |  |  | _|_ |    :    o   __________    o    :
+//  \_/\_/\|    |     :  。 0 |   ||   |  0  。 :
+//  |       \_  |      :-     \___/\___/      -:
+//  |   _____   |       .-                   -.
+//   \     /   /          .-               -.
+//    \______ /              :-----------:
+   
+
+  public fuehreVerlosungDurch(): Map<string, string> {
+    const gewinnerMitPreis = new Map<string, string>();
+    const gemischteTeilnehmer = this.mischeTeilnehmer();
+
+    while (this.preise.length > 0 && gemischteTeilnehmer.length > 0) {
+      this.verloseNaechstenPreis(gemischteTeilnehmer, gewinnerMitPreis);
+    }
+
+    return gewinnerMitPreis;
+  }
+
+  private mischeTeilnehmer(): string[] {
+    const verbleibendeTeilnehmer = [...this.teilnehmer];
+    const gemischteTeilnehmer: string[] = [];
+
+    // Fisher-Yates-artiges Ziehen in eine neue Liste.
+    while (verbleibendeTeilnehmer.length > 0) {
+      const zufallsIndex = Math.floor(
+        Math.random() * verbleibendeTeilnehmer.length,
       );
-      const ausgesuchterHase = this.brokieMokies[rangierterHase];
-      mokieBrokies.push(ausgesuchterHase); // Ich push die Brokies auf die Mokies, yeah!
-      this.brokieMokies.pop();
+      const ausgewaehlterTeilnehmer = verbleibendeTeilnehmer.splice(
+        zufallsIndex,
+        1,
+      )[0];
+      gemischteTeilnehmer.push(ausgewaehlterTeilnehmer);
     }
-    while (this.gewinnbareHasen.length > 0 && mokieBrokies.length > 0) {
-      const gewonnenerHase = this.gewinnbareHasen[0];
-      const gewinnenderHase = mokieBrokies.shift() || "";
-      richieMichies.set(gewinnenderHase, gewonnenerHase.hase);
-      if (gewonnenerHase.zahlenmässigerHase > 0) {
-        this.gewinnbareHasen.shift();
-      } else {
-        this.gewinnbareHasen[0].zahlenmässigerHase--;
-      }
+
+    return gemischteTeilnehmer;
+  }
+
+  private verloseNaechstenPreis(
+    gemischteTeilnehmer: string[],
+    gewinnerMitPreis: Map<string, string>,
+  ) {
+    const aktuellerPreis = this.preise[0];
+    const gewinner = gemischteTeilnehmer.shift();
+
+    if (!gewinner) {
+      return;
     }
-    return richieMichies;
+
+    gewinnerMitPreis.set(gewinner, aktuellerPreis.name);
+    this.aktualisierePreisbestand(aktuellerPreis);
+  }
+
+  private aktualisierePreisbestand(aktuellerPreis: GewinnbarerHase) {
+    if (aktuellerPreis.quantity > 1) {
+      aktuellerPreis.quantity--;
+      return;
+    }
+
+    this.preise.shift();
   }
 }

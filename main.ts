@@ -30,7 +30,7 @@ export class Verlosung {
   //               __/-___-- -__
   //              /            _ \
   public main() {
-    const redArmy = [
+    const teilnehmer = [
       "@Gangsta2007",
       "@LockeDerBoss",
       "@MiiMiiSeinBruder",
@@ -81,7 +81,7 @@ export class Verlosung {
       "@PrinzPuma",
       "@PrinzPuma",
     ];
-    const fiktivePreise = [
+    const preise = [
       new GewinnbarerHase("iPhone 17 Pro", 1),
       new GewinnbarerHase("Trip nach Dubi", 1),
       new GewinnbarerHase("Stepper nach Isti", 1),
@@ -90,12 +90,12 @@ export class Verlosung {
       new GewinnbarerHase("PlayStation 5 Slim", 3),
       new GewinnbarerHase("gebrauchte Sneaker", 5),
     ];
-    const luckyMuckies = new AbsneakenderHase(
-      redArmy,
-      fiktivePreise,
-    ).absneaken();
-    for (const [opfer, gewonnenerHase] of luckyMuckies.entries()) {
-      console.log(`${opfer} gewinnt ${gewonnenerHase}`);
+    const gewinnerMitPreis = new AbsneakenderHase(
+      teilnehmer,
+      preise,
+    ).fuehreVerlosungDurch();
+    for (const [gewinner, gewonnenerPreis] of gewinnerMitPreis.entries()) {
+      console.log(`${gewinner} gewinnt ${gewonnenerPreis}`);
     }
   }
 }

@@ -14,19 +14,19 @@ export class GewinnbarerHase {
   //       .( o ).
   //
   constructor(
-    private derHase: string,
-    private derZahlenmässigeHase: number,
+    private bezeichnung: string,
+    private anzahl: number,
   ) {}
 
-  public get hase(): string {
-    return this.derHase;
+  public get name(): string {
+    return this.bezeichnung;
   }
 
-  public get zahlenmässigerHase(): number {
-    return this.derZahlenmässigeHase;
+  public get quantity(): number {
+    return this.anzahl;
   }
 
-  public set zahlenmässigerHase(neuerHase: number) {
-    this.derZahlenmässigeHase = neuerHase;
+  public set quantity(newQuantity: number) {
+    this.anzahl = newQuantity;
   }
 }
